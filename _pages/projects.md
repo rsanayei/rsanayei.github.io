@@ -3,7 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: A collection of my research and development projects.
-nav: true
+nav: false
 nav_order: 2
 display_categories: [research, development]
 horizontal: false
