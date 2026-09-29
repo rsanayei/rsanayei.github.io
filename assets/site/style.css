@@ -168,7 +168,7 @@ img { display: block; max-width: 100%; height: auto; }
 .lede a:hover { border-color: var(--accent); }
 
 /* Entrance animation, staggered with --d */
-.reveal { animation: rise 700ms var(--ease) both; animation-delay: var(--d, 0ms); }
+.reveal { animation: rise 700ms var(--ease) backwards; animation-delay: var(--d, 0ms); }
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
@@ -281,7 +281,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* About */
 .about-intro { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 40px; align-items: start; }
-.about-photo { width: 168px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; }
+.about-photo { width: 168px; }
 
 /* Education + Interests side by side when there's room */
 .about-cols .entry { flex-direction: column; gap: 2px; }

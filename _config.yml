@@ -12,6 +12,10 @@ lang: en
 email: rsanayei@arizona.edu
 cv_pdf: /assets/pdf/CV_RS.pdf # shown on /cv/ (placeholder if the file is missing)
 
+# Visitor stats (private dashboard at https://<code>.goatcounter.com). Only loads
+# in production builds, so local previews aren't counted. Leave empty to disable.
+goatcounter: rsanayei
+
 # Flip to true (and remove `blog` from `exclude` below) when the first post is ready.
 blog_enabled: false
 

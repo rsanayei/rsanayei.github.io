@@ -158,27 +158,54 @@
     setTimeout(step, interval);
   });
 
-  // Home: the portrait shrinks into the nav bar as you scroll, and back out.
+  // Home + About: the portrait shrinks into the nav bar as you scroll, and back out.
   // Scroll-linked, so it reverses naturally; the diffusion keeps running.
   var slot = document.querySelector(".nav-avatar-slot");
   var holder = document.querySelector(".portrait-slot");
   var portrait = holder && holder.querySelector(".portrait");
   if (slot && portrait) {
-    var docked = false, ticking = false;
+    var docked = false;
+    var pinned = false;
+    var pin = function (on, t, n, k) {
+      // Fully docked: pin to the viewport so it never depends on scroll
+      // position (mobile browsers scroll on a separate thread, which made a
+      // scroll-compensated transform bob up and down).
+      if (on) {
+        portrait.style.position = "fixed";
+        portrait.style.left = t.left + "px";
+        portrait.style.top = t.top + "px";
+        portrait.style.width = n.width + "px";
+        portrait.style.height = n.height + "px";
+        portrait.style.transform = "scale(" + k + ")";
+      } else if (pinned) {
+        portrait.style.position = portrait.style.left = portrait.style.top = "";
+        portrait.style.width = portrait.style.height = "";
+      }
+      pinned = on;
+    };
     var dock = function () {
-      ticking = false;
       var n = holder.getBoundingClientRect();           // untransformed home of the portrait
       var t = slot.getBoundingClientRect();             // target in the (sticky) nav
-      var navH = document.querySelector(".site-nav").offsetHeight;
       var docTop = n.top + window.scrollY;
-      // 0 while the hero is untouched, 1 once the portrait's middle reaches the nav.
-      var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, docTop + n.height * 0.5 - navH)));
+      // clientHeight ignores the mobile URL bar sliding in and out.
+      var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      // Finish exactly when the portrait's top reaches the slot: until then its
+      // natural position is still below the slot, so the eased path only ever
+      // moves toward it (no overshoot/bounce). On short pages, finish at the
+      // bottom instead so it never stalls mid-flight.
+      var end = Math.min(docTop - t.top, maxScroll);
+      var p = end < 48 ? 0 : Math.min(1, Math.max(0, window.scrollY / end));
       var e = p * p * (3 - 2 * p);                      // smoothstep
       var k = 1 + e * (t.width / n.width - 1);          // scale to the slot width
-      var dx = e * (t.left - n.left), dy = e * (t.top - n.top);
       var r = 14 + e * (n.width / 2 - 14);              // rounded rect -> circle (pre-scale px)
       var cut = e * (n.height - n.width);               // crop 4:5 -> square, keeping the face
-      portrait.style.transform = e ? "translate(" + dx + "px," + dy + "px) scale(" + k + ")" : "";
+      if (e >= 1) {
+        pin(true, t, n, k);
+      } else {
+        pin(false);
+        var dx = e * (t.left - n.left), dy = e * (t.top - n.top);
+        portrait.style.transform = e ? "translate(" + dx + "px," + dy + "px) scale(" + k + ")" : "";
+      }
       portrait.style.clipPath = e ? "inset(0 0 " + cut + "px 0 round " + r + "px)" : "";
       root.style.setProperty("--dock", e.toFixed(3));
       var nowDocked = e > 0.98;
@@ -188,9 +215,11 @@
         portrait.setAttribute("title", docked ? "Back to top" : "");
       }
     };
-    var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(dock); } };
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    // Update straight from the event (scroll fires at most once per frame);
+    // a rAF gate could get stuck if a frame is skipped while the tab is hidden.
+    window.addEventListener("scroll", dock, { passive: true });
+    window.addEventListener("resize", dock);
+    window.addEventListener("pageshow", dock);
     portrait.addEventListener("click", function () { if (docked) window.scrollTo({ top: 0, behavior: "smooth" }); });
     dock();
   }

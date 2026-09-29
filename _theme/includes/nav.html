@@ -1,6 +1,6 @@
 <header class="site-nav">
   <nav class="shell nav-inner" aria-label="Primary">
-    <a class="brand" href="{{ '/' | relative_url }}">{% if page.url == "/" %}<span class="nav-avatar-slot" aria-hidden="true"></span>{% endif %}{{ site.title }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}">{% if page.dock_portrait %}<span class="nav-avatar-slot" aria-hidden="true"></span>{% endif %}{{ site.title }}</a>
     <div class="nav-links">
       <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
       <a href="{{ '/experience/' | relative_url }}" {% if page.url == '/experience/' %}aria-current="page"{% endif %}>Experience</a>

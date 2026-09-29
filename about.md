@@ -1,6 +1,7 @@
 ---
 title: About
 permalink: /about/
+dock_portrait: true
 ---
 
 <div class="about-intro">
@@ -13,7 +14,7 @@ My research journey began as an undergraduate, driven by both the potential and 
 More recently, I’ve been thinking about personal assistant agents: how we should measure their productivity, how they can improve over time, and how human-agent interaction can move beyond the traditional chat interface.
 
 </div>
-<div class="about-photo">{% include photo_stack.html %}</div>
+<div class="portrait-slot about-photo"><div class="portrait">{% include photo_stack.html %}</div></div>
 </div>
 
 <div class="about-cols">
