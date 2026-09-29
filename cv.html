@@ -1,0 +1,16 @@
+---
+title: CV
+permalink: /cv/
+body_class: cv-page
+---
+{% assign pdf = site.static_files | where: "path", site.cv_pdf | first %}
+{% if pdf %}
+<p class="cv-actions"><a class="arrow-link small" href="{{ site.cv_pdf | relative_url }}" download>Download PDF <span aria-hidden="true">↓</span></a></p>
+<div class="cv-frame">
+  <iframe src="{{ site.cv_pdf | relative_url }}#view=FitH" title="CV"></iframe>
+</div>
+{% else %}
+<div class="cv-frame cv-empty">
+  <p>CV coming soon.</p>
+</div>
+{% endif %}

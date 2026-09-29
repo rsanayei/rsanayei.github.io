@@ -1,0 +1,23 @@
+# Full list for /publications/. Newest first; grouped by `year` automatically.
+# Wrap your own name in <b></b> inside `authors`.
+- title: "Can LLMs Judge Debates? Evaluating Non-Linear Reasoning via Argumentation Theory Semantics"
+  authors: <b>Reza Sanayei</b>, Srdjan Vesic, Eduardo Blanco, Mihai Surdeanu
+  venue: Findings of EMNLP 2025
+  year: 2025
+  links:
+    - { label: Paper, url: "https://aclanthology.org/2025.findings-emnlp.1159/" }
+    - { label: arXiv, url: "https://arxiv.org/abs/2509.15739" }
+
+- title: "MARiA at SemEval 2024 Task-6: Hallucination Detection Through LLMs, MNLI, and Cosine Similarity"
+  authors: <b>Reza Sanayei</b>, Abhyuday Singh, MohammadHossein Rezaei, Steven Bethard
+  venue: SemEval 2024
+  year: 2024
+  links:
+    - { label: Paper, url: "https://aclanthology.org/2024.semeval-1.225/" }
+
+- title: "CLULab-UofA at SemEval-2024 Task 8: Detecting Machine-Generated Text Using Triplet-Loss-Trained Text Similarity and Text Classification"
+  authors: MohammadHossein Rezaei, Yeaeun Kwon, <b>Reza Sanayei</b>, Abhyuday Singh, Steven Bethard
+  venue: SemEval 2024
+  year: 2024
+  links:
+    - { label: Paper, url: "https://aclanthology.org/2024.semeval-1.215/" }

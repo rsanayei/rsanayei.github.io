@@ -1,0 +1,30 @@
+# Education + Interests sections on /about/.
+# Education entries use the same fields as Experience (logo, note, bullets…).
+education:
+  - degree: M.S. in Computer Science
+    school: University of Arizona
+    url: https://www.cs.arizona.edu/
+    logo: /assets/img/logos/arizona.png
+    logo_bleed: true
+    dates: Present
+    note: "Advisors: [Mihai Surdeanu](https://mihaisurdeanu.github.io/) & [Ellen Riloff](https://www2.cs.arizona.edu/~riloff/) — focus on NLP & LLMs"
+
+  - degree: B.S. in Computer Science (Honors)
+    school: University of Arizona
+    url: https://www.cs.arizona.edu/
+    logo: /assets/img/logos/arizona.png
+    logo_bleed: true
+    dates: May 2024
+    note: "Advisors: [Mihai Surdeanu](https://mihaisurdeanu.github.io/) & [Steve Bethard](https://bethard.github.io/)"
+    bullets:
+      - Excellence in Undergraduate Research Award
+
+# Items are plain text, or { label, url } to link them.
+interests:
+  - group: Research
+    items: [Multi-agent systems, Personalization, Self-improvement, Human-agent interaction]
+  - group: Beyond research
+    items:
+      - { label: Soccer, url: "https://www.realmadrid.com/en-US" }
+      - { label: Music, url: "https://drakerelated.com/" }
+      - Poker

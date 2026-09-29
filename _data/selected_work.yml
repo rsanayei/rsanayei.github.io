@@ -1,0 +1,10 @@
+# "Selected work" on the home page. Keep it to 3–5 items.
+# Wrap your own name in <b></b> inside `authors`.
+- title: "Can LLMs Judge Debates? Evaluating Non-Linear Reasoning via Argumentation Theory Semantics"
+  url: https://aclanthology.org/2025.findings-emnlp.1159/
+  authors: <b>Reza Sanayei</b>, Srdjan Vesic, Eduardo Blanco, Mihai Surdeanu
+  venue: Findings of EMNLP 2025
+  year: 2025
+  links:
+    - { label: Paper, url: "https://aclanthology.org/2025.findings-emnlp.1159/" }
+    - { label: arXiv, url: "https://arxiv.org/abs/2509.15739" }

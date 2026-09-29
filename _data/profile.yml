@@ -1,0 +1,29 @@
+# Home page hero + site-wide social links.
+name: Rey Sanayei
+image: /assets/img/portraits/photo.jpg # used for link previews / no-JS fallback
+# Portrait rotation (home + about): starts on a random one each visit, then
+# cross-fades to another at random every `portrait_interval` ms.
+portraits:
+  - /assets/img/portraits/photo.jpg
+  - /assets/img/portraits/scholar.jpg
+  - /assets/img/portraits/persia.jpg
+  - /assets/img/portraits/davinci.jpg
+  - /assets/img/portraits/newton.jpg
+  - /assets/img/portraits/future.jpg
+portrait_interval: 6000
+# Show the "Selected work ↓" jump link in the hero (useful once the page gets long).
+show_jump_link: false
+tagline: Making AI reliable, faithful, safe, and efficient
+
+# Order here is the order shown on the site.
+socials:
+  - label: Email
+    url: mailto:rsanayei@arizona.edu
+  - label: Scholar
+    url: https://scholar.google.com/citations?user=sqjeHK4AAAAJ
+  - label: GitHub
+    url: https://github.com/rsanayei
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/rsanayei
+  - label: X
+    url: https://x.com/r_sanayei

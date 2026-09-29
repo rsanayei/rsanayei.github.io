@@ -1,0 +1,6 @@
+{% comment %}Row of text social links. Pass class= for the wrapper; email_as_address=true shows the address instead of "Email".{% endcomment %}
+<ul class="socials {{ include.class }}" {% if include.id %}id="{{ include.id }}"{% endif %}>
+  {% for s in site.data.profile.socials %}
+  <li><a href="{{ s.url }}" {% unless s.url contains 'mailto:' %}target="_blank" rel="noopener"{% endunless %} {% if include.hidden %}tabindex="-1"{% endif %}>{% if include.email_as_address and s.url contains "mailto:" %}{{ s.url | remove: "mailto:" }}{% else %}{{ s.label }}{% endif %}</a></li>
+  {% endfor %}
+</ul>

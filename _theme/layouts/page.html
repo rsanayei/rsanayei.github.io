@@ -1,0 +1,10 @@
+---
+layout: base
+---
+<article class="page reveal">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </header>
+  {{ content }}
+</article>

@@ -1,0 +1,8 @@
+# "Updates" on the home page (newest first; the 5 most recent are shown).
+# `text` supports Markdown, e.g. [link text](https://...).
+- date: Sep 2026
+  text: Joined [Google](https://about.google/) as a Software Engineer Intern on the Core Enterprise ML team.
+- date: May 2026
+  text: Joined [Scale AI](https://labs.scale.com/) as a Machine Learning Research Intern on the Agents team.
+- date: Sep 2025
+  text: "[Can LLMs Judge Debates?](https://aclanthology.org/2025.findings-emnlp.1159/) accepted to Findings of EMNLP 2025."

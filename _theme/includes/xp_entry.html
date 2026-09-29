@@ -1,0 +1,20 @@
+{% comment %}One entry with a logo tile. Pass x=. Uses role/org (Experience) or degree/school (Education).{% endcomment %}
+{% assign x = include.x %}
+{% assign title = x.role | default: x.degree %}
+{% assign org = x.org | default: x.school %}
+<li class="xp">
+  <span class="logo-tile{% if x.logo_bleed %} bleed{% endif %}{% if x.logo_size %} {{ x.logo_size }}{% endif %}">{% if x.logo %}<img src="{{ x.logo | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+  <div class="xp-body">
+    <div class="xp-head">
+      <h3>{{ title }}</h3>
+      <span class="dates mono">{{ x.dates }}</span>
+    </div>
+    <p class="venue">{% if x.url %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ org }}</a>{% else %}{{ org }}{% endif %}{% if x.location %} · {{ x.location }}{% endif %}</p>
+    {% if x.note %}<div class="xp-note">{{ x.note | markdownify }}</div>{% endif %}
+    {% if x.bullets %}
+    <ul class="xp-points">
+      {% for b in x.bullets %}<li>{{ b | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</li>

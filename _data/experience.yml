@@ -1,0 +1,83 @@
+# /experience/ — grouped, newest first within each group.
+# logo: path to an image shown on a small white tile.
+# logo_bleed: true fills the tile; logo_size: large shrinks the padding.
+# note: optional one-liner under the org (Markdown links allowed).
+- group: Industry
+  items:
+    - role: Software Engineer Intern, ML
+      org: Google
+      url: https://about.google/
+      logo: /assets/img/logos/google.svg
+      dates: Sep 2026 — Present
+      location: Austin, TX
+
+    - role: Machine Learning Research Intern, Agents
+      org: Scale AI
+      url: https://labs.scale.com/
+      logo: /assets/img/logos/scale-ai.svg
+      dates: May 2026 — Sep 2026
+      location: New York, NY
+      bullets:
+        - Agentic verification for long-horizon, rubric-based RL environments
+        - Post-training ↔ privacy & security
+
+    - role: Machine Learning Engineering Intern
+      org: Tucson Loves Music
+      url: https://tucsonlovesmusic.com/
+      logo: /assets/img/logos/tucson-loves-music.png
+      logo_bleed: true
+      dates: May 2025 — Aug 2025
+      location: Tucson, AZ
+      bullets:
+        - Agentic web scraping for 1K+ monthly music event listings
+        - VLM-based content parsing pipeline, reducing manual data entry by 90%
+
+- group: Research
+  items:
+    - role: Graduate Research Assistant
+      org: Computational Language Understanding Lab, University of Arizona
+      url: https://clulab.org/
+      logo: /assets/img/logos/clulab.png
+      logo_size: large
+      dates: Aug 2023 — May 2026
+      location: Tucson, AZ
+      note: "Advisors: [Ellen Riloff](https://www2.cs.arizona.edu/~riloff/), [Mihai Surdeanu](https://mihaisurdeanu.github.io/), [Steven Bethard](https://bethard.github.io/)"
+      bullets:
+        - Fine-grained visual reasoning in VLMs
+        - Rare linguistic phenomena & pragmatic understanding (e.g., hyperbole)
+        - Non-linear reasoning & argumentation in LLMs
+        - Hallucination & machine-generated text detection
+
+    - role: Undergraduate Research Assistant
+      org: Pauli Lab, College of Agriculture and Life Sciences, University of Arizona
+      url: https://thepaulilab.com/
+      logo: /assets/img/logos/pauli-lab.png
+      logo_size: large
+      dates: Apr 2023 — Feb 2024
+      location: Tucson, AZ
+      bullets:
+        - HPC pipelines for large-scale crop imaging data
+        - CNNs for crop structure detection
+
+- group: Teaching & Leadership
+  items:
+    - role: Course Coordinator
+      org: Department of Computer Science, University of Arizona
+      url: https://www.cs.arizona.edu/
+      logo: /assets/img/logos/arizona.png
+      logo_bleed: true
+      dates: Aug 2021 — May 2024
+      location: Tucson, AZ
+
+    - role: President, Google Developer Student Club
+      org: University of Arizona
+      logo: /assets/img/logos/gdsc.png
+      logo_size: large
+      dates: Aug 2023 — May 2024
+
+    - role: Ambassador & Mentor
+      org: University of Arizona
+      logo: /assets/img/logos/arizona.png
+      logo_bleed: true
+      dates: Jan 2024 — May 2024
+      note: "[College of Science Ambassador](https://science.arizona.edu/person/rey-sanayei) · [CS Buddy Mentor Program](https://cs.arizona.edu/about/cs-buddy-mentor-program)"

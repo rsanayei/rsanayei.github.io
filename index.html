@@ -1,0 +1,57 @@
+---
+layout: base
+body_class: home
+---
+{% assign p = site.data.profile %}
+<section class="hero">
+  <div class="hero-text reveal">
+    <h1 class="hero-name">{{ site.full_name }}</h1>
+    <p class="hero-tagline">{{ p.tagline }}</p>
+    {% if p.show_jump_link %}
+    <p class="hero-cta"><a class="arrow-link" href="#selected-work">Selected work <span aria-hidden="true">↓</span></a></p>
+    {% endif %}
+    {% include socials.html class="hero-socials" %}
+  </div>
+  <div class="portrait-slot reveal" style="--d: 120ms">
+    <div class="portrait">
+      {% include photo_stack.html %}
+    </div>
+  </div>
+</section>
+
+{% if site.data.updates.size > 0 %}
+<section class="section reveal" id="updates" style="--d: 160ms">
+  <div class="section-head">
+    <h2>Updates</h2>
+  </div>
+  <ul class="update-list">
+    {% for u in site.data.updates limit: 5 %}
+    <li>
+      <span class="date mono">{{ u.date }}</span>
+      <div class="update-text">{{ u.text | markdownify }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="section reveal" id="selected-work" style="--d: 220ms">
+  <div class="section-head">
+    <h2>Selected work</h2>
+    <a class="arrow-link small" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+  </div>
+  <ol class="work-list">
+    {% for w in site.data.selected_work %}
+    <li class="work-item">
+      <span class="year mono">{{ w.year }}</span>
+      <div class="work-body">
+        <h3><a href="{{ w.url }}">{{ w.title }}</a></h3>
+        {% if w.authors %}<p class="authors">{{ w.authors }}</p>{% endif %}
+        <p class="venue">{{ w.venue }}</p>
+        {% if w.blurb %}<p class="blurb">{{ w.blurb }}</p>{% endif %}
+        {% include links.html links=w.links %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

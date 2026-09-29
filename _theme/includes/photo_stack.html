@@ -1,0 +1,21 @@
+{% assign p = site.data.profile %}
+<div class="photo-stack" data-interval="{{ p.portrait_interval | default: 6000 }}">
+  {% for src in p.portraits %}
+  {% if forloop.first %}
+  <img class="is-active" src="{{ src | relative_url }}" alt="Portrait of {{ p.name }}">
+  {% else %}
+  <img data-src="{{ src | relative_url }}" alt="" aria-hidden="true">
+  {% endif %}
+  {% endfor %}
+</div>
+<script>
+  // Start on a random portrait (runs before paint so there's no flash).
+  (function (s) {
+    var imgs = s.querySelectorAll("img"), i = Math.floor(Math.random() * imgs.length);
+    if (!i) return;
+    var a = imgs[0], b = imgs[i];
+    a.classList.remove("is-active"); a.setAttribute("data-src", a.getAttribute("src")); a.removeAttribute("src");
+    b.src = b.getAttribute("data-src"); b.classList.add("is-active");
+    b.alt = a.alt; a.alt = ""; a.setAttribute("aria-hidden", "true"); b.removeAttribute("aria-hidden");
+  })(document.currentScript.previousElementSibling);
+</script>

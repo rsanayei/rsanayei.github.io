@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  body { background:#222; color:#ccc; font:13px system-ui; padding:16px; }
+  .row { display:flex; gap:24px; align-items:flex-end; margin-bottom:18px; }
+  .light { background:#f3f3f3; padding:10px; }
+  canvas { image-rendering:auto; }
+</style>
+</head><body>
+<div class="row" id="dark"></div>
+<div class="row light" id="light"></div>
+<pre id="out"></pre>
+<script>
+// Seeded RNG so the constellation is reproducible.
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+const P = {
+  seed: 7, weight: 800, fontPx: 132, text: "RS", spacing: -4, fit: 0.82, dust: 18,
+  n: 240, minDist: 5.2, bright: 0.07,
+};
+
+async function makeStars(){
+  await document.fonts.load(`${P.weight} ${P.fontPx}px Geist`);
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.font = `${P.weight} ${P.fontPx}px Geist`;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  if ('letterSpacing' in x) x.letterSpacing = P.spacing + 'px';
+  let m = x.measureText(P.text);
+  const fitPx = P.fontPx * (S * P.fit) / m.width;
+  x.font = `${P.weight} ${fitPx}px Geist`; m = x.measureText(P.text);
+  const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  x.fillText(P.text, S/2, S/2 + (m.actualBoundingBoxAscent - h/2) - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent)/2 );
+  const d = x.getImageData(0,0,S,S).data, inside = [];
+  for (let yy=0; yy<S; yy++) for (let xx=0; xx<S; xx++) if (d[(yy*S+xx)*4+3] > 200) inside.push([xx,yy]);
+  const r = rng(P.seed), stars = [];
+  let tries = 0;
+  while (stars.length < P.n && tries++ < 40000) {
+    const p = inside[(r()*inside.length)|0];
+    if (stars.every(s => (s.x-p[0])**2 + (s.y-p[1])**2 > P.minDist**2)) {
+      const b = r();
+      const hue = r();
+      stars.push({
+        x: p[0], y: p[1],
+        s: b < P.bright ? 1 : (b < 0.4 ? 0.62 : 0.42),                 // relative size
+        c: hue < 0.18 ? 'warm' : (hue < 0.6 ? 'blue' : 'white'),
+      });
+    }
+  }
+  // Centre the letters by their star bounding box (glyph metrics sit high).
+  const bx = stars.map(s => s.x), by = stars.map(s => s.y);
+  const ox = Math.round(S / 2 - (Math.min(...bx) + Math.max(...bx)) / 2);
+  const oy = Math.round(S / 2 - (Math.min(...by) + Math.max(...by)) / 2);
+  stars.forEach(s => { s.x += ox; s.y += oy; });
+
+  // Faint background dust outside the letters.
+  let dtries = 0, dust = 0;
+  while (dust < P.dust && dtries++ < 5000) {
+    const px = 14 + r()*(S-28), py = 14 + r()*(S-28);
+    if (d[(((py-oy)|0)*S+((px-ox)|0))*4+3] > 0) continue;
+    if (stars.some(s => (s.x-px)**2 + (s.y-py)**2 < 20**2)) continue;
+    stars.push({ x: Math.round(px), y: Math.round(py), s: 0.3, c: r() < 0.5 ? 'blue' : 'white' }); dust++;
+  }
+  return { size: S, stars };
+}
+
+const COLORS = { white: [255,255,255], blue: [190,215,255], warm: [255,200,150] };
+
+// Shared renderer (same math goes into site.js): dark tile + glowing stars.
+function render(ctx, size, stars, S, opts = {}) {
+  const k = size / S, tile = opts.tile !== false;
+  ctx.clearRect(0,0,size,size);
+  if (tile) {
+    const g = ctx.createRadialGradient(size*0.5,size*0.45,0,size*0.5,size*0.5,size*0.75);
+    g.addColorStop(0,'#141a2a'); g.addColorStop(1,'#07090f');
+    ctx.fillStyle = g;
+    const rr = size*0.22; ctx.beginPath(); ctx.roundRect(0,0,size,size,rr); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'lighter';
+  const glow = Math.max(1.1, 11*k), core = Math.max(0.5, 3.4*k);
+  for (const s of stars) {
+    const [r,g,b] = COLORS[s.c], x = s.x*k, y = s.y*k;
+    const gr = glow * s.s;
+    const grd = ctx.createRadialGradient(x,y,0,x,y,gr);
+    grd.addColorStop(0,`rgba(${r},${g},${b},${0.35*s.s+0.12})`); grd.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(x,y,gr,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.beginPath(); ctx.arc(x,y,core*s.s+0.15,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+(async () => {
+  const { size: S, stars } = await makeStars();
+  window.STARS = stars; window.S = S; window.render = render;
+  for (const where of ['dark','light']) for (const sz of [16, 32, 64, 180]) {
+    const c = document.createElement('canvas'); c.width = c.height = sz * 2; c.style.width = c.style.height = sz+'px';
+    render(c.getContext('2d'), sz*2, stars, S);
+    document.getElementById(where).appendChild(c);
+  }
+  document.getElementById('out').textContent = stars.length + ' stars';
+})();
+
+// ---- export -------------------------------------------------------------
+window.exportAll = function () {
+  const S = window.S, st = window.STARS;
+  const cIdx = { white: 0, blue: 1, warm: 2 }, sIdx = { 1: 0, 0.62: 1, 0.42: 2, 0.3: 3 };
+  const compact = st.map(s => [s.x, s.y, sIdx[s.s], cIdx[s.c]].join(',')).join(';');
+  const png = sz => { const c = document.createElement('canvas'); c.width = c.height = sz; render(c.getContext('2d'), sz, st, S); return c.toDataURL('image/png'); };
+  // Static SVG: one circle per star, gradient with a bright core and soft halo.
+  const hex = { white: '#ffffff', blue: '#bed7ff', warm: '#ffc896' };
+  let defs = '<radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#141a2a"/><stop offset="1" stop-color="#07090f"/></radialGradient>';
+  for (const [name, col] of Object.entries(hex)) {
+    defs += `<radialGradient id="${name[0]}"><stop offset="0" stop-color="${col}"/><stop offset=".3" stop-color="${col}"/><stop offset=".34" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
+  }
+  let body = '';
+  for (const s of st) body += `<circle cx="${s.x}" cy="${s.y}" r="${(11 * s.s).toFixed(1)}" fill="url(#${s.c[0]})"${s.s === 0.3 ? ' opacity=".6"' : ''}/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}"><defs>${defs}</defs><rect width="${S}" height="${S}" rx="${S*0.22}" fill="url(#bg)"/><g style="mix-blend-mode:screen">${body}</g></svg>`;
+  return { size: S, compact, svg, png32: png(32), png180: png(180) };
+};
+</script>
+</body></html>
