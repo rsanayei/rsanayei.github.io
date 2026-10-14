@@ -1,5 +1,14 @@
 # Full list for /publications/. Newest first; grouped by `year` automatically.
 # Wrap your own name in <b></b> inside `authors`.
+- title: "Evidence-First Agentic Verification"
+  authors: <b>Reza Sanayei</b>, Razvan-Gabriel Dumitru, Sunjie Hou, MohammadHossein Rezaei, Haris Riaz, Robert Vacareanu, Minglai Yang, Ying Liu, Mihai Surdeanu, Daniel Yue Zhang
+  venue: arXiv preprint
+  year: 2026
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2610.17724" }
+    - { label: PDF, url: "https://arxiv.org/pdf/2610.17724" }
+    - { label: Code, url: "https://github.com/rsanayei/Sauron" }
+
 - title: "Can LLMs Judge Debates? Evaluating Non-Linear Reasoning via Argumentation Theory Semantics"
   authors: <b>Reza Sanayei</b>, Srdjan Vesic, Eduardo Blanco, Mihai Surdeanu
   venue: Findings of EMNLP 2025

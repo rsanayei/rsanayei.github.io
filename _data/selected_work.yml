@@ -1,5 +1,15 @@
 # "Selected work" on the home page. Keep it to 3–5 items.
 # Wrap your own name in <b></b> inside `authors`.
+- title: "Evidence-First Agentic Verification"
+  url: https://arxiv.org/abs/2610.17724
+  authors: <b>Reza Sanayei</b>, Razvan-Gabriel Dumitru, Sunjie Hou, MohammadHossein Rezaei, …, Mihai Surdeanu, Daniel Yue Zhang
+  venue: arXiv preprint
+  year: 2026
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2610.17724" }
+    - { label: PDF, url: "https://arxiv.org/pdf/2610.17724" }
+    - { label: Code, url: "https://github.com/rsanayei/Sauron" }
+
 - title: "Can LLMs Judge Debates? Evaluating Non-Linear Reasoning via Argumentation Theory Semantics"
   url: https://aclanthology.org/2025.findings-emnlp.1159/
   authors: <b>Reza Sanayei</b>, Srdjan Vesic, Eduardo Blanco, Mihai Surdeanu
