@@ -2,7 +2,7 @@
 # Wrap your own name in <b></b> inside `authors`.
 - title: "Evidence-First Agentic Verification"
   authors: <b>Reza Sanayei</b>, Razvan-Gabriel Dumitru, Sunjie Hou, MohammadHossein Rezaei, Haris Riaz, Robert Vacareanu, Minglai Yang, Ying Liu, Mihai Surdeanu, Daniel Yue Zhang
-  venue: arXiv preprint
+  venue: AIWILD @ NeurIPS 2026
   year: 2026
   links:
     - { label: arXiv, url: "https://arxiv.org/abs/2610.17724" }
